@@ -108,6 +108,11 @@ def gather(con: duckdb.DuckDBPyConnection, df: pd.DataFrame, products: pd.DataFr
                               - bottom["est_profit"].sum() / total_profit),
         "counts": df["decision"].value_counts().to_dict(),
         "return_threshold": df.attrs["return_threshold"],
+        # counted directly, so each sentence states exactly what it counts
+        "falling_top": int(((df["est_profit"] >= df.attrs["top_cut"])
+                            & (df["growth"] <= Assumptions().fall_to_watch)).sum()),
+        "high_return_sellers": int(((df["return_rate"] >= df.attrs["return_threshold"])
+                                    & (df["gross_sales"] >= df["gross_sales"].median())).sum()),
         "examples": examples,
         "changed_40": decisions_changed(products, fees, 0.40),
         "changed_60": decisions_changed(products, fees, 0.60),
@@ -173,7 +178,6 @@ def build_html(f: dict) -> str:
     watch = f["examples"][0]
     fix = f["examples"][3]
     fees = f["fees"]
-    c = f["counts"]
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -305,14 +309,15 @@ def build_html(f: dict) -> str:
 <section>
   <h2><span class="n">4</span> Three decisions worth acting on</h2>
   <div class="actions">
-    <div class="action"><b>Ask why the best seller is falling</b>
+    <div class="action"><b>Ask why the best earner is falling</b>
       <p>{escape(title_case(watch['description']))} earns the most but sold {abs(watch['growth']):.0%} less
-      than in the same months last year, and {c.get('Watch', 0)} top earners are down a quarter or more.
-      Check stock-outs, prices and listings.</p></div>
+      than in the same months last year, and {f['falling_top']} of the top earners are down a quarter or
+      more. Check stock-outs, prices and listings.</p></div>
     <div class="action"><b>Fix returns before reordering</b>
-      <p>{c.get('Fix first', 0)} products send back {pct(f['return_threshold'])} or more of what they sell,
-      against a {pct(f['return_rate'], 1)} average; {escape(title_case(fix['description']))} loses
-      {pct(fix['return_rate'])}. Check quality, photos and descriptions.</p></div>
+      <p>{f['high_return_sellers']} products that sell above the median send back
+      {pct(f['return_threshold'])} or more of what they sell, against a {pct(f['return_rate'], 1)} average;
+      {escape(title_case(fix['description']))}: {pct(fix['return_rate'])}. Check quality, photos and
+      descriptions.</p></div>
     <div class="action"><b>Prune the long tail</b>
       <p>Half the range ({f['bottom_count']:,} products) earns {pct(f['bottom_share'], 1)} of the profit but
       takes {pct(f['bottom_lines_share'], 1)} of the picking and packing. A smaller range keeps almost all
@@ -325,7 +330,7 @@ def build_html(f: dict) -> str:
   cleaned and reconciled line by line. <b>*What is assumed,</b> because this file has no costs: product
   cost at {a.cost_of_goods_share:.0%} of net sales, £{a.cost_per_sales_line:.2f} handling per order line,
   £{a.cost_per_return_line:.2f} per returned line, fees shared in proportion to sales.</p>
-  <p><b>With your cost prices, every figure becomes exact.</b> The decisions are robust: if product cost
+  <p><b>With your cost prices, the assumed figures become real ones.</b> The decisions are robust: if product cost
   were 40% or 60% instead of 50%, only {f['changed_40']} to {f['changed_60']} of {f['products']:,}
   decisions would change. The full list of products and decisions comes as a spreadsheet.</p>
 </section>
