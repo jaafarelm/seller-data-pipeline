@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sample profit check, Jaafar Elmasbahy</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#13233f; --muted:#5b6473; --rule:#e3e6eb; --accent:#0f766e; --paper:#ffffff;
+           --soft:#f5f7f9; --go:#1e7b3a; --go-bg:#e6f4ea; --warn:#8a5300; --warn-bg:#fff1d6;
+           --stop:#b42318; --stop-bg:#fdecea; --grey:#475467; --grey-bg:#eef0f3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); }
+  body { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink);
+          font-size: 8.1pt; line-height: 1.34; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 10mm 12.5mm 8mm; display: flex; flex-direction: column;
+           gap: 3.4mm; overflow: hidden; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 3mm; }
+  .eyebrow { font-size: 7.2pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+              font-weight: 700; margin: 0 0 1.5mm; }
+  h1 { font-size: 18pt; line-height: 1.12; margin: 0 0 1.4mm; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 8.4pt; }
+  h2 { font-size: 10.2pt; margin: 0 0 2mm; display: flex; align-items: baseline; gap: 2mm; }
+  h2 .n { color: var(--accent); }
+  h2 .aside { font-weight: 400; color: var(--muted); font-size: 7.8pt; margin-left: auto; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .card { background: var(--soft); border-radius: 2mm; padding: 2.4mm 3mm; }
+  .card .big { font-size: 12pt; font-weight: 700; line-height: 1.12; margin-bottom: 1.1mm; }
+  .card p { margin: 0; color: #2b3a55; }
+  .proof { margin: 2mm 0 0; color: var(--muted); font-size: 7.8pt; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 2mm; }
+  .kpi { padding: 2.2mm 3mm; border-left: 1px solid var(--rule); }
+  .kpi:first-child { border-left: 0; }
+  .kpi .v { font-size: 13pt; font-weight: 700; line-height: 1.15; }
+  .kpi .l { font-size: 7.6pt; color: var(--muted); }
+  .bars { margin-top: 2.4mm; display: grid; grid-template-columns: 22mm 1fr; row-gap: 1.6mm; align-items: center; }
+  .bars .lab { font-size: 7.8pt; color: var(--muted); }
+  .bar { display: flex; height: 5.4mm; border-radius: 1.4mm; overflow: hidden; font-size: 7.4pt; font-weight: 600; }
+  .bar div { display: flex; align-items: center; padding: 0 2mm; white-space: nowrap; color: #fff; }
+  .s1 { background: var(--ink); } .s2 { background: #5b7aa6; } .s3 { background: #c9d3e0; color: var(--ink) !important; }
+  .barnote { margin: 2mm 0 0; font-size: 7.8pt; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7.2pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+        font-weight: 600; padding: 0 2mm 1.4mm; border-bottom: 1px solid var(--ink); }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td { padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.prod { font-weight: 600; }
+  td.prod span { display: block; font-weight: 400; color: var(--muted); font-size: 7.6pt; margin-top: .4mm; }
+  .chip { display: inline-block; padding: .7mm 2.2mm; border-radius: 9mm; font-size: 7.4pt; white-space: nowrap; }
+  .chip.go { background: var(--go-bg); color: var(--go); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .chip.stop { background: var(--stop-bg); color: var(--stop); }
+  .chip.muted { background: var(--grey-bg); color: var(--grey); }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .action { border-top: 3px solid var(--accent); padding-top: 2mm; }
+  .action b { display: block; font-size: 8.8pt; margin-bottom: .8mm; }
+  .action p { margin: 0; color: #2b3a55; }
+  .method { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; background: var(--soft);
+             border-radius: 2mm; padding: 2.4mm 3mm; font-size: 7.4pt; color: #2b3a55; }
+  .method b { color: var(--ink); }
+  .method p { margin: 0; }
+  footer { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 2mm; font-size: 6.9pt;
+            color: var(--muted); display: flex; justify-content: space-between; gap: 6mm; }
+  footer .me { white-space: nowrap; color: var(--ink); font-weight: 600; }
+</style></head>
+<body><div class="page">
+
+<header>
+  <p class="eyebrow">Sample profit check · demonstration on public data</p>
+  <h1>Where this retailer's profit really comes from</h1>
+  <p class="sub">A real UK online giftware retailer, 10 December 2010 to 9 December 2011: 3,876 products and
+  £9.52m of product sales. This is a demonstration on a public dataset, not client work.</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span> First, make the numbers trustworthy
+    <span class="aside">1,067,371 rows, every one accounted for</span></h2>
+  <div class="cards">
+    <div class="card"><div class="big">£377,488 counted twice</div>
+      <p>The two yearly exports overlap: 1 to 9 December 2010 is in both.
+      Combined as delivered, a whole week (22,523 lines) is counted twice.</p></div>
+    <div class="card"><div class="big">Only 23% of credits were returns</div>
+      <p>Of £835,448 in credit notes this year, £188,528 were customer
+      returns. The rest were mainly orders reversed the same day (£319k,
+      including one order for 80,995 units cancelled 12 minutes later), Amazon fees
+      (£182k) and manual adjustments (£107k).</p></div>
+    <div class="card"><div class="big">£264,516 of postage in the sales</div>
+      <p>Postage charged to customers sits among the product lines. Left in, it inflates product
+      sales by 2.8% and blurs what each product earns.</p></div>
+  </div>
+  <p class="proof">Every line is placed in exactly one category (sale, return, duplicate, same-day
+  reversal, fee, postage, adjustment, write-off) and the totals reconcile to the penny.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span> The year in four numbers</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">£9.33m</div>
+      <div class="l">Net product sales, after £188,528 of returns (2.0%)</div></div>
+    <div class="kpi"><div class="v">£197,306</div>
+      <div class="l">Fees in the books: Amazon £182,277, bank £7,095,
+      commission £7,933</div></div>
+    <div class="kpi"><div class="v">£4.26m*</div>
+      <div class="l">Estimated profit after product costs, fees and handling</div></div>
+    <div class="kpi"><div class="v">79%</div>
+      <div class="l">of that profit comes from the top 20% of products</div></div>
+  </div>
+  <div class="bars">
+    <div class="lab">Products</div>
+    <div class="bar"><div class="s1" style="width:20%">Top 20%</div><div class="s2" style="width:30%">Next 30%</div>
+      <div class="s3" style="width:50%">Bottom half: 1,938 products</div></div>
+    <div class="lab">Profit</div>
+    <div class="bar"><div class="s1" style="width:79.0%">79%</div>
+      <div class="s2" style="width:17.2%">17%</div>
+      <div class="s3" style="width:6.0%">3.7%</div></div>
+  </div>
+  <p class="barnote">The bottom half of the range earns 3.7% of the profit but creates
+  10.6% of all order lines to pick, pack and check.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span> Five products, five decisions
+    <span class="aside">Trend: last 6 months against the same 6 months a year earlier</span></h2>
+  <table>
+    <thead><tr><th>Product</th><th class="num">Net sales</th><th class="num">Returned</th>
+      <th class="num">Trend</th><th class="num">Est. profit*</th><th>Decision</th></tr></thead>
+    <tbody>
+        <tr>
+          <td class="prod">Regency Cakestand 3 Tier<span>Best earner, but falling. Find out why before reordering.</span></td>
+          <td class="num">£151,159</td>
+          <td class="num">5.2%</td>
+          <td class="num">down 46%</td>
+          <td class="num">£71,453</td>
+          <td><b class="chip warn">Watch</b></td>
+        </tr>
+        <tr>
+          <td class="prod">Party Bunting<span>Growing top earner.</span></td>
+          <td class="num">£97,453</td>
+          <td class="num">1.2%</td>
+          <td class="num">up 121%</td>
+          <td class="num">£45,977</td>
+          <td><b class="chip go">Reorder</b></td>
+        </tr>
+        <tr>
+          <td class="prod">Paper Chain Kit 50&#x27;s Christmas<span>Growing top earner. Christmas line: order for next season.</span></td>
+          <td class="num">£58,490</td>
+          <td class="num">0.5%</td>
+          <td class="num">up 14%</td>
+          <td class="num">£27,574</td>
+          <td><b class="chip go">Reorder</b></td>
+        </tr>
+        <tr>
+          <td class="prod">Fairy Cake Flannel Assorted Colour<span>37% of sales come back. Fix the cause first.</span></td>
+          <td class="num">£11,013</td>
+          <td class="num">37.3%</td>
+          <td class="num">down 24%</td>
+          <td class="num">£5,174</td>
+          <td><b class="chip stop">Fix first</b></td>
+        </tr>
+        <tr>
+          <td class="prod">Small Yellow Babushka Notebook<span>206 order lines to pick and pack for £723 of sales.</span></td>
+          <td class="num">£723</td>
+          <td class="num">0.0%</td>
+          <td class="num">down 67%</td>
+          <td class="num">£264</td>
+          <td><b class="chip muted">Review</b></td>
+        </tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">4</span> Three decisions worth acting on</h2>
+  <div class="actions">
+    <div class="action"><b>Ask why the best seller is falling</b>
+      <p>Regency Cakestand 3 Tier earns the most but sold 46% less
+      than in the same months last year, and 214 top earners are down a quarter or more.
+      Check stock-outs, prices and listings.</p></div>
+    <div class="action"><b>Fix returns before reordering</b>
+      <p>64 products send back 10% or more of what they sell,
+      against a 2.0% average; Fairy Cake Flannel Assorted Colour loses
+      37%. Check quality, photos and descriptions.</p></div>
+    <div class="action"><b>Prune the long tail</b>
+      <p>Half the range (1,938 products) earns 3.7% of the profit but
+      takes 10.6% of the picking and packing. A smaller range keeps almost all
+      the profit, with less work and stock.</p></div>
+  </div>
+</section>
+
+<section class="method">
+  <p><b>What is real.</b> Sales, returns, fees and trends come from the retailer's own records,
+  cleaned and reconciled line by line. <b>*What is assumed,</b> because this file has no costs: product
+  cost at 50% of net sales, £0.40 handling per order line,
+  £1.00 per returned line, fees shared in proportion to sales.</p>
+  <p><b>With your cost prices, every figure becomes exact.</b> The decisions are robust: if product cost
+  were 40% or 60% instead of 50%, only 9 to 14 of 3,876
+  decisions would change. The full list of products and decisions comes as a spreadsheet.</p>
+</section>
+
+<footer><span>Data: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed CC BY 4.0; cleaned, reclassified and aggregated.</span><span class="me">Jaafar Elmasbahy · jaafarelm.github.io</span></footer>
+</div></body></html>

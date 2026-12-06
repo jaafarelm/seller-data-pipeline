@@ -1,0 +1,20 @@
+# Data stays out of git (download it, see data/README.md)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets (API keys for later versions)
+.env
+
+# Generated tables: run the pipeline to recreate them
+reports/*.csv
